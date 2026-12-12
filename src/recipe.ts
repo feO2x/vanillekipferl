@@ -5,8 +5,14 @@ export type Ingredient = {
   note?: string
 }
 
+const number = new Intl.NumberFormat('de-DE', { useGrouping: false })
+
+export function portionLabel(portions: number) {
+  return `${number.format(portions)} ${portions <= 1 ? 'Portion' : 'Portionen'}`
+}
+
 export function quantity(item: Ingredient, portions: number) {
-  return item.amount ? `${item.amount * portions} ${item.unit}` : 'n. B.'
+  return item.amount ? `${number.format(item.amount * portions)} ${item.unit}` : 'n. B.'
 }
 
 const ingredientGroups: { title: string; items: Ingredient[] }[] = [

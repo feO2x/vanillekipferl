@@ -165,6 +165,7 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  .portions output { min-width: 7em; text-align: center; font-variant-numeric: tabular-nums; }
   .portions button { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%; }
   .portions button:hover:enabled { background: #d8e2d3; }
   .portions svg { width: 1.1rem; }

@@ -2,7 +2,8 @@
 
 [Rezept auf GitHub Pages öffnen](https://feo2x.github.io/vanillekipferl/) · [A4-Rezeptblatt für eine Portion](./Vanillekipferl.pdf)
 
-Die Zutatenliste lässt sich für 1 bis 12 Portionen umrechnen und beim Backen abhaken.
+Die Menge lässt sich in halben Schritten von 0,5 bis 12 Portionen einstellen.
+Die Zutatenliste rechnet automatisch mit und lässt sich beim Backen abhaken.
 „Rezept drucken“ öffnet den Druckdialog mit den gewählten Mengen. Die Häkchen
 bleiben auf dem Bildschirm. Für den Ausdruck A4 im Hochformat, 100 % Skalierung,
 keine zusätzlichen Ränder und Hintergrundgrafiken wählen.

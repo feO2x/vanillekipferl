@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Clock, Minus, Plus, Printer, Thermometer, Timer } from 'lucide-react'
-import { recipe, quantity } from './recipe'
+import { recipe, portionLabel, quantity } from './recipe'
 import { Divider, Holly, Kipferl, Snowflake, Star, Twinkles } from './Ornaments'
 
 const { prep, bake, total, oven } = recipe.meta
@@ -31,7 +31,7 @@ function Intro({ portions }: { portions: number }) {
           {recipe.title}
         </h1>
         <p className="subtitle print-only">
-          vegan · eifrei · milchfrei{portions > 1 && ` · ${portions} Portionen`}
+          vegan · eifrei · milchfrei{portions !== 1 && ` · ${portionLabel(portions)}`}
         </p>
         <p className="description screen-only">{recipe.intro}</p>
         <Divider className="print-only" />
@@ -66,11 +66,11 @@ function Intro({ portions }: { portions: number }) {
 function PortionPicker({ portions, setPortions }: { portions: number; setPortions: (value: number) => void }) {
   return (
     <div className="portions screen-only">
-      <button aria-label="Eine Portion weniger" disabled={portions === 1} onClick={() => setPortions(portions - 1)}>
+      <button aria-label="Eine halbe Portion weniger" disabled={portions === 0.5} onClick={() => setPortions(portions - 0.5)}>
         <Minus aria-hidden />
       </button>
-      <output>{portions} {portions === 1 ? 'Portion' : 'Portionen'}</output>
-      <button aria-label="Eine Portion mehr" disabled={portions === 12} onClick={() => setPortions(portions + 1)}>
+      <output>{portionLabel(portions)}</output>
+      <button aria-label="Eine halbe Portion mehr" disabled={portions === 12} onClick={() => setPortions(portions + 0.5)}>
         <Plus aria-hidden />
       </button>
     </div>
