@@ -199,6 +199,7 @@ h2 {
 .footer { text-align: center; margin-top: auto; padding-top: 3mm; }
 .serving { font: italic 400 12pt var(--serif); color: var(--ink-soft); }
 .greeting { font: 400 28pt/1.1 var(--script); color: var(--green); margin-top: 0.5mm; }
+.dedication { margin-top: 1mm; color: var(--red); font: italic 700 12pt/1.2 var(--serif); }
 
 .kipferl-plate { position: relative; height: 31mm; margin-top: 2mm; }
 .kp { position: absolute; }

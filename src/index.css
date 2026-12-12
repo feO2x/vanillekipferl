@@ -217,6 +217,7 @@
   .tip-star { color: var(--brass); width: 1.1rem; margin-top: .35rem; flex-shrink: 0; }
   .footer { margin: 2.7rem auto; text-align: center; }
   .greeting { color: var(--cranberry); font: italic 460 2rem var(--serif); letter-spacing: -.025em; }
+  .dedication { margin-top: .45rem; color: var(--pine); font: italic 420 1.1rem/1.5 var(--serif); }
   .source { margin-top: .9rem; font-size: .88rem; color: #5b655b; text-wrap: balance; }
   .source a { color: inherit; text-underline-offset: .2rem; }
   .source a:hover { color: var(--cranberry); }

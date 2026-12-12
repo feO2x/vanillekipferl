@@ -178,6 +178,7 @@ export default function App() {
           <footer className="footer">
             <p className="serving print-only">{recipe.serving}</p>
             <p className="greeting">Frohe Weihnachten!</p>
+            <p className="dedication">Maike ist die Beste ❤️</p>
             <p className="source">Rezept nach <a href={recipe.source.url}>{recipe.source.text}</a></p>
           </footer>
         </div>
