@@ -1,0 +1,216 @@
+:root {
+  --red: #9b1c2c;
+  --red-dark: #74121f;
+  --green: #1f4a37;
+  --gold: #b48a3c;
+  --gold-light: #dcc28b;
+  --ink: #2c2420;
+  --ink-soft: #5e5047;
+  --paper: #fffdf8;
+  --cream: #fbf4e6;
+  --holly: #1f5a3c;
+  --holly-light: #2f7350;
+  --holly-vein: #a8c9a0;
+  --berry: #c0262f;
+  --berry-dark: #9b1c2c;
+
+  --script: 'Great Vibes', cursive;
+  --caps: 'Cinzel', serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.screen-only, .facts svg, .group input { display: none; }
+.recipe-body, .group label, .group-heading, .intro { display: contents; }
+
+/* ---------- A4-Seite ---------- */
+@page { size: A4 portrait; margin: 0; }
+
+.page {
+  width: 210mm; height: 296.8mm;
+  margin: 0;
+  padding: 9mm;
+  background: var(--paper);
+}
+
+.frame {
+  position: relative;
+  height: 100%;
+  padding: 8mm 15mm 8mm;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(220,194,139,.18), transparent 60%),
+    var(--cream);
+  border: 1.4mm solid var(--green);
+  outline: 0.35mm solid var(--gold);
+  outline-offset: -2.6mm;
+  border-radius: 2mm;
+}
+.frame::after {
+  /* feine rote Innenlinie */
+  content: ''; position: absolute; inset: 3.6mm;
+  border: 0.25mm solid rgba(155,28,44,.45);
+  border-radius: 1mm;
+  pointer-events: none;
+}
+
+.corner { position: absolute; width: 34mm; height: 34mm; z-index: 2; }
+.corner-tl { top: -9mm; left: -9mm; transform: rotate(-10deg); }
+.corner-br { bottom: -9mm; right: -9mm; transform: rotate(170deg); }
+
+.flake { position: absolute; color: var(--green); }
+
+/* ---------- Kopf ---------- */
+.header { text-align: center; position: relative; z-index: 1; }
+.kicker {
+  font: 500 10pt var(--caps);
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--green);
+  display: inline-flex; align-items: center; gap: 3mm;
+}
+.kicker-star { width: 3mm; height: 3mm; color: var(--gold); }
+.title {
+  font: 400 58pt/1 var(--script);
+  color: var(--red);
+  margin: 2mm 0 0;
+}
+.subtitle {
+  font: italic 700 13pt var(--serif);
+  color: var(--ink-soft);
+  letter-spacing: .06em;
+  margin-top: 1mm;
+}
+
+.divider {
+  display: flex; align-items: center; gap: 3mm;
+  width: 70mm; margin: 3mm auto 0;
+}
+.divider span { flex: 1; height: 0.3mm; background: linear-gradient(90deg, transparent, var(--gold)); }
+.divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.divider-star { width: 4mm; height: 4mm; color: var(--gold); }
+
+/* ---------- Eckdaten ---------- */
+.meta {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: 4mm 0 5mm;
+  border-top: 0.3mm solid var(--gold-light);
+  border-bottom: 0.3mm solid var(--gold-light);
+}
+.meta li {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 2.2mm 0;
+}
+.meta li + li { border-left: 0.3mm dotted var(--gold); }
+.meta-label {
+  font: 500 7.5pt var(--caps); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--green);
+}
+.meta-value { font: 700 13pt var(--serif); color: var(--red-dark); }
+
+/* ---------- Spalten ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: 62mm 1fr;
+  gap: 9mm;
+}
+
+h2 {
+  font: 700 12pt var(--caps);
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--green);
+  padding-bottom: 1.5mm; margin-bottom: 3mm;
+  border-bottom: 0.5mm solid var(--red);
+}
+
+.ingredients { position: relative; }
+.group + .group { margin-top: 4mm; }
+.group h3 {
+  font: italic 700 12.5pt var(--serif);
+  color: var(--red);
+  margin-bottom: 1.2mm;
+}
+.group ul { list-style: none; }
+.group li {
+  display: grid; grid-template-columns: 14mm 1fr;
+  gap: 2mm;
+  padding: 1.1mm 0;
+  font-size: 12.5pt; line-height: 1.2;
+  border-bottom: 0.25mm dotted rgba(180,138,60,.55);
+}
+.amount { font-weight: 700; color: var(--ink); text-align: right; white-space: nowrap; }
+.name em { display: block; color: var(--ink-soft); font-size: 10.5pt; line-height: 1.1; }
+
+
+.steps ol { list-style: none; }
+.steps li {
+  display: grid; grid-template-columns: 9mm 1fr;
+  gap: 3mm;
+}
+.steps li + li { margin-top: 4mm; }
+.step-no {
+  width: 8.5mm; height: 8.5mm; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 700 12pt var(--caps);
+  color: var(--paper);
+  background: var(--red);
+  box-shadow: 0 0 0 0.6mm var(--cream), 0 0 0 0.9mm var(--gold);
+  margin-top: 0.5mm;
+}
+.steps h3 {
+  font: italic 700 13pt var(--serif);
+  color: var(--red);
+  margin-bottom: 0.6mm;
+}
+.steps p {
+  font-size: 12.5pt; line-height: 1.32;
+  hyphens: auto;
+}
+
+/* ---------- Tipps ---------- */
+.tips {
+  margin-top: 4mm;
+  padding: 3mm 5mm;
+  background: rgba(255,255,255,.65);
+  border: 0.3mm solid var(--gold-light);
+  border-left: 1.2mm solid var(--green);
+  border-radius: 1.5mm;
+}
+.tips h2 { font-size: 9.5pt; border-bottom: 0; margin-bottom: 1.5mm; padding-bottom: 0; }
+.tips ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.tips li {
+  display: grid; grid-template-columns: 4mm 1fr; gap: 2mm;
+  font-size: 12pt; line-height: 1.3;
+}
+.tip-star { width: 3.2mm; height: 3.2mm; color: var(--gold); margin-top: 1mm; }
+
+/* ---------- Fuß ---------- */
+.footer { text-align: center; margin-top: auto; padding-top: 3mm; }
+.serving { font: italic 400 12pt var(--serif); color: var(--ink-soft); }
+.greeting { font: 400 28pt/1.1 var(--script); color: var(--green); margin-top: 0.5mm; }
+
+.kipferl-plate { position: relative; height: 31mm; margin-top: 2mm; }
+.kp { position: absolute; }
+.kp-1 { width: 29mm; left: 4mm; top: 4mm; transform: rotate(-14deg); }
+.kp-2 { width: 26mm; left: 30mm; top: 0; transform: rotate(16deg) scaleX(-1); }
+.kp-3 { width: 27mm; left: 18mm; top: 17mm; transform: rotate(4deg); }
+.kp-star { position: absolute; color: var(--gold); }
+.kp-star-1 { width: 4mm; left: 50mm; top: 22mm; }
+.kp-star-2 { width: 3mm; left: 6mm; top: 25mm; opacity: .7; }
+.source {
+  font: 500 7pt var(--caps); letter-spacing: .1em;
+  color: var(--ink-soft);
+  margin-top: 1.5mm;
+}
+.source a { color: inherit; text-decoration: none; }
